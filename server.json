@@ -7,13 +7,13 @@
     "url": "https://github.com/Arbromagency-Sato/idphantom-mcp-server",
     "source": "github"
   },
-  "version": "0.3.2",
+  "version": "0.4.0",
   "websiteUrl": "https://pay.idphantom.com",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@phantomid/mcp-server",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "transport": {
         "type": "stdio"
       },
