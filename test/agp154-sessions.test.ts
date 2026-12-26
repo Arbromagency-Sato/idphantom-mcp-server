@@ -100,12 +100,12 @@ describe("AGP-154/202: tools/list expone las 5 tools de sesiones", () => {
     expect(byName.phantom_create_session.annotations.destructiveHint).toBe(false);
   });
 
-  it("initialize reporta serverInfo.version 0.5.4 (bump AGP-202)", async () => {
+  it("initialize reporta serverInfo.version 0.5.5 (bump AGP-202)", async () => {
     const handle = createMcpHandler({ apiBaseUrl: "https://phantom.test" });
     const res = (await handle({ jsonrpc: "2.0", id: 1, method: "initialize" })) as JsonRpcResponse;
     const info = (res.result as { serverInfo: { name: string; version: string } }).serverInfo;
     expect(info.name).toBe("phantom-mcp-server");
-    expect(info.version).toBe("0.5.4");
+    expect(info.version).toBe("0.5.5");
   });
 });
 
