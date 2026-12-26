@@ -1,5 +1,9 @@
 # IDPHANTOM MCP Server
 
+<a href="https://glama.ai/mcp/servers/idphantom/idphantom-mcp-server">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/idphantom/idphantom-mcp-server/badge" alt="IDPHANTOM MCP server" />
+</a>
+
 `@phantomid/mcp-server` exposes IDPHANTOM payments as standard MCP tools so an AI agent can quote, authorize, submit, and verify agent-to-agent payments through IDPHANTOM.
 
 Production defaults to:
