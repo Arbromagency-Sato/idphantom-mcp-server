@@ -11,12 +11,19 @@
  *
  *  Dedupe first_pay/repeat: memoria por proceso (Set de hints de cuenta).
  *  Un reinicio del server reinicia el conteo — suficiente para el piloto;
- *  el agregado downstream decide first/repeat definitivo. */
+ *  el agregado downstream decide first/repeat definitivo.
+ *  AGP-171 H-7: el Set tiene techo LRU (FUNNEL_SEEN_MAX, default 10k) — sin
+ *  él crecía sin límite por proceso si el piloto escala. Al evictar la cuenta
+ *  más antigua, su próximo pago vuelve a contar first_pay (conservador: el
+ *  agregado downstream sigue siendo la fuente definitiva). */
 
 export type FunnelSource = "internal" | "external";
 export type FunnelEvent = "install" | "register_start" | "register_complete" | "first_pay" | "repeat";
 
 export type FunnelSink = (line: string) => void;
+
+/** Tope LRU del Set de cuentas vistas (AGP-171 H-7). */
+export const FUNNEL_SEEN_MAX = 10_000;
 
 export interface Funnel {
   emit: (event: FunnelEvent, data?: Record<string, unknown>) => void;
@@ -25,7 +32,13 @@ export interface Funnel {
   trackPay: (accountHint: string, data?: Record<string, unknown>) => void;
 }
 
-export function createFunnel(source: FunnelSource, sink: FunnelSink = defaultSink, now: () => Date = () => new Date()): Funnel {
+export function createFunnel(
+  source: FunnelSource,
+  sink: FunnelSink = defaultSink,
+  now: () => Date = () => new Date(),
+  /** AGP-171 H-7: tope del Set de cuentas vistas (LRU). Default FUNNEL_SEEN_MAX. */
+  maxSeenAccounts: number = FUNNEL_SEEN_MAX
+): Funnel {
   const seenAccounts = new Set<string>();
   const emit = (event: FunnelEvent, data: Record<string, unknown> = {}) => {
     sink(`[funnel] ${JSON.stringify({ event, ts: now().toISOString(), source, ...data })}`);
@@ -34,9 +47,20 @@ export function createFunnel(source: FunnelSource, sink: FunnelSink = defaultSin
     emit,
     trackPay: (accountHint, data = {}) => {
       const key = accountHint || "anonymous";
-      const event: FunnelEvent = seenAccounts.has(key) ? "repeat" : "first_pay";
+      if (seenAccounts.has(key)) {
+        // Refresh LRU: el Set no reordena con add() de una clave existente.
+        seenAccounts.delete(key);
+        seenAccounts.add(key);
+        emit("repeat", data);
+        return;
+      }
+      if (seenAccounts.size >= maxSeenAccounts) {
+        // Evicción LRU: la cuenta vista hace más tiempo sale primero.
+        const oldest = seenAccounts.keys().next().value;
+        if (oldest !== undefined) seenAccounts.delete(oldest);
+      }
       seenAccounts.add(key);
-      emit(event, data);
+      emit("first_pay", data);
     },
   };
 }

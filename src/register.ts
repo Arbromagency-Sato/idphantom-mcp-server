@@ -1,4 +1,5 @@
 import { ethers, type TypedDataDomain, type TypedDataField } from "ethers";
+import { DEFAULT_HTTP_TIMEOUT_MS, fetchWithTimeout, HTTP_TIMEOUT_HINT, isHttpTimeoutError } from "./http";
 
 type FetchLike = (url: string, init?: RequestInit) => Promise<{
   ok: boolean;
@@ -62,6 +63,8 @@ export interface RegisterFlowOptions {
   name?: string;
   timeoutMs?: number;
   pollMs?: number;
+  /** AGP-146: timeout por request HTTP (default 15s). */
+  httpTimeoutMs?: number;
   fetchImpl?: FetchLike;
   sleep?: (ms: number) => Promise<void>;
   onEvent?: (event: "register_start" | "register_complete", data: Record<string, unknown>) => void;
@@ -117,6 +120,7 @@ export async function runRegisterFlow(options: RegisterFlowOptions): Promise<Reg
   const name = options.name ?? "phantom-agent";
   const timeoutMs = options.timeoutMs ?? 180_000;
   const pollMs = options.pollMs ?? 3_000;
+  const httpTimeoutMs = options.httpTimeoutMs ?? DEFAULT_HTTP_TIMEOUT_MS;
 
   if (!options.routerAddress) {
     throw new Error("PHANTOM_ROUTER_ADDRESS is required to sign the registration payment");
@@ -141,7 +145,8 @@ export async function runRegisterFlow(options: RegisterFlowOptions): Promise<Reg
       method: "POST",
       headers,
       body: JSON.stringify({ payer_wallet: wallet.address, name }),
-    }
+    },
+    httpTimeoutMs
   );
 
   const intent = registration.payment.intent;
@@ -159,7 +164,8 @@ export async function runRegisterFlow(options: RegisterFlowOptions): Promise<Reg
       method: "POST",
       headers,
       body: JSON.stringify({ payer_signature: paymentSignature }),
-    }
+    },
+    httpTimeoutMs
   );
 
   options.onProgress?.("Submitting registration payment");
@@ -170,7 +176,8 @@ export async function runRegisterFlow(options: RegisterFlowOptions): Promise<Reg
       method: "POST",
       headers,
       body: "{}",
-    }
+    },
+    httpTimeoutMs
   );
 
   const deadline = Date.now() + timeoutMs;
@@ -179,7 +186,8 @@ export async function runRegisterFlow(options: RegisterFlowOptions): Promise<Reg
     current = await requestJson<RegistrationStatus>(
       fetchImpl,
       `${baseUrl}/v1/register/${encodeURIComponent(registration.reference)}`,
-      { method: "GET", headers: options.apiKey ? authHeaders(options.apiKey) : undefined }
+      { method: "GET", headers: options.apiKey ? authHeaders(options.apiKey) : undefined },
+      httpTimeoutMs
     );
     if (current.status === "confirmed" || current.status === "completed") break;
     if (current.status === "failed" || current.status === "expired") {
@@ -201,7 +209,8 @@ export async function runRegisterFlow(options: RegisterFlowOptions): Promise<Reg
       method: "POST",
       headers,
       body: JSON.stringify({ payer_signature: claimSignature }),
-    }
+    },
+    httpTimeoutMs
   );
 
   const result: RegisterFlowResult = {
@@ -223,6 +232,8 @@ export async function registerManual(options: {
   payerWallet: string;
   name?: string;
   fetchImpl?: FetchLike;
+  /** AGP-146: timeout por request HTTP (default 15s). */
+  httpTimeoutMs?: number;
 }): Promise<RegistrationResponse & { mode: "manual"; next_steps: string[] }> {
   const fetchImpl = options.fetchImpl ?? fetch;
   if (!ethers.isAddress(options.payerWallet)) {
@@ -236,7 +247,8 @@ export async function registerManual(options: {
       method: "POST",
       headers: jsonHeaders(options.apiKey),
       body: JSON.stringify({ payer_wallet: options.payerWallet, name: options.name ?? "phantom-agent" }),
-    }
+    },
+    options.httpTimeoutMs
   );
   return {
     ...registration,
@@ -252,8 +264,20 @@ export async function registerManual(options: {
   };
 }
 
-export async function requestJson<T>(fetchImpl: FetchLike, url: string, init: RequestInit): Promise<T> {
-  const response = await fetchImpl(url, init);
+/** AGP-146: timeout fail-closed en cada request (benchmark Xenarch AGP-140).
+ *  El timeoutMs es por-request; si no se pasa, DEFAULT_HTTP_TIMEOUT_MS. */
+export async function requestJson<T>(fetchImpl: FetchLike, url: string, init: RequestInit, timeoutMs?: number): Promise<T> {
+  let response;
+  try {
+    response = await fetchWithTimeout(fetchImpl, url, init, timeoutMs ?? DEFAULT_HTTP_TIMEOUT_MS);
+  } catch (e) {
+    if (isHttpTimeoutError(e)) {
+      // Error accionable: el código viaja en el mensaje (el flujo CLI/tool
+      // wrappea esto como tool_error) y el hint dice qué hacer.
+      throw new Error(`${e.message} — ${HTTP_TIMEOUT_HINT}`);
+    }
+    throw e;
+  }
   const text = await response.text();
   let body: unknown;
   try {

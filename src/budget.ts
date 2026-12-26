@@ -60,6 +60,8 @@ export interface AuthorizeBudgetOptions {
   expiresInDays?: number;
   nonce?: bigint;
   fetchImpl?: FetchLike;
+  /** AGP-146: timeout por request HTTP (default 15s). */
+  httpTimeoutMs?: number;
   now?: Date;
 }
 
@@ -145,7 +147,8 @@ export async function authorizeBudget(options: AuthorizeBudgetOptions): Promise<
   const apiResponse = await requestJson<unknown>(
     fetchImpl,
     `${options.apiUrl.replace(/\/+$/, "")}/v1/agent-wallet/authorize`,
-    { method: "POST", headers: jsonHeaders(options.apiKey), body: JSON.stringify(body) }
+    { method: "POST", headers: jsonHeaders(options.apiKey), body: JSON.stringify(body) },
+    options.httpTimeoutMs
   );
 
   return {
