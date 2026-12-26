@@ -20,8 +20,10 @@ jobs:
           # Pin fijo (riesgo supply chain AGP-057): version + checksum verificado.
           # Para actualizar: descargar el tarball de la nueva release, calcular
           # sha256sum y actualizar ambos valores.
-          MCP_PUBLISHER_VERSION: v1.8.1
-          MCP_PUBLISHER_SHA256: a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc
+          # v1.8.42 (2026-12-26): v1.8.1 dejo de funcionar contra la API del
+          # registry (publish rechazado en <1s, AGP-202 fix-5).
+          MCP_PUBLISHER_VERSION: v1.8.42
+          MCP_PUBLISHER_SHA256: f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694
         run: |
           set -euo pipefail
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" -o mcp-publisher.tar.gz
@@ -31,5 +33,18 @@ jobs:
       - name: Authenticate to MCP Registry
         run: ./mcp-publisher login github-oidc
 
+      # Salida capturada a archivo: el PAT del equipo no puede leer logs de
+      # Actions (403 admin), asi que subimos el output como artefacto.
       - name: Publish server to MCP Registry
-        run: ./mcp-publisher publish
+        run: |
+          set -o pipefail
+          ./mcp-publisher publish 2>&1 | tee publish-output.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: Upload publish output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-output
+          path: publish-output.txt
+          retention-days: 7
