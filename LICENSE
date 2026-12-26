@@ -1,28 +1,70 @@
-MIT License
+Business Source License 1.1
 
-Copyright (c) 2026 PHANTOM ID
+License text copyright (c) 2017 MariaDB Corporation Ab, All Rights Reserved.
+"Business Source License" is a trademark of MariaDB Corporation Ab.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+-----------------------------------------------------------------------------
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Parameters
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Licensor:             IDPHANTOM / PHANTOM ID (operado por su titular,
+                      "SPECTER-ONE")
 
-------------------------------------------------------------------------------
-Nota sobre alcance de la licencia (AGP-059): esta licencia MIT aplica
-únicamente al CLIENTE MCP publicado en este repositorio (@phantomid/mcp-server).
-El NÚCLEO de PHANTOM ID (backend de settlement, motor de fees, ledger,
-contratos de negocio y toda la lógica propietaria en el repositorio privado
-phantom-id) permanece bajo BUSL-1.1 y NO se concede bajo esta licencia.
+Licensed Work:        PHANTOM ID — repositorio phantom-id
+                      (contratos PhantomRouter / PhantomVault /
+                      PhantomAgentWallet, apps/api, apps/receipt-verify,
+                      infraestructura y documentación asociada), excepto
+                      apps/mcp-server, que es espejo del cliente MCP
+                      publicado bajo MIT en su repositorio canónico.
+
+Change Date:          2029-10-09 (tres años a partir de la publicación
+                      de esta licencia)
+
+Change License:       GPL-3.0-or-later
+
+Additional Use Grant: Ninguna. Cualquier uso en producción con valor
+                      comercial requiere permiso escrito del Licensor.
+
+-----------------------------------------------------------------------------
+
+Terms
+
+The Licensor hereby grants you the right to copy, modify, create derivative
+works, redistribute, and make non-production use of the Licensed Work. The
+Licensor may make an Additional Use Grant, above, permitting limited
+production use.
+
+Effective on the Change Date, or the fourth anniversary of the first publicly
+available distribution of a specific version of the Licensed Work under this
+License, whichever comes first, the Licensor hereby grants you rights under
+the terms of the Change License, and the Additional Use Grant shall
+immediately terminate.
+
+If you use the Licensed Work in violation of this License, or any applicable
+Additional Use Grant, your license is automatically terminated; the license
+of anyone downstream of you is automatically terminated; and you must, upon
+becoming aware, remedy the violation and notify all direct or indirect
+licensees to stop use, or modify their use, of the Licensed Work.
+
+If you use the Licensed Work in any way, you must give the Licensor credit,
+pursuant to the following notice:
+
+  This software is available under the Business Source License 1.1
+  Copyright (c) 2026 IDPHANTOM / PHANTOM ID
+  Parameters: Licensor, Licensed Work, Change Date, Change License,
+  Additional Use Grant — ver archivo LICENSE.
+
+You must display this notice in a location which gives recipients reasonable
+opportunity to read it. You must also display the source code prominently.
+
+This License does not grant any rights in the patents, trademarks, or trade
+secrets of the Licensor. All copies of the Licensed Work must preserve this
+LICENSE file verbatim, including this notice and the disclaimer below.
+
+THE LICENSED WORK IS PROVIDED "AS IS". THE LICENSOR MAKES NO REPRESENTATIONS
+OR WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE LICENSED WORK OR
+THE USE OR OTHER DEALINGS IN THE LICENSED WORK.
