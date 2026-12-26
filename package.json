@@ -1,7 +1,7 @@
 {
   "name": "@phantomid/mcp-server",
   "version": "0.5.5",
-  "mcpName": "io.github.Arbromagency-Sato/phantom-mcp-server",
+  "mcpName": "io.github.idphantom/phantom-mcp-server",
   "private": false,
   "description": "IDPHANTOM MCP payment server for agent-to-agent USDC payments on Base.",
   "keywords": [
@@ -19,7 +19,7 @@
   "homepage": "https://pay.idphantom.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Arbromagency-Sato/idphantom-mcp-server"
+    "url": "https://github.com/idphantom/idphantom-mcp-server"
   },
   "license": "BUSL-1.1",
   "main": "src/server.ts",

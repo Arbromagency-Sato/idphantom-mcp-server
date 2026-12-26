@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Arbromagency-Sato/phantom-mcp-server",
+  "name": "io.github.idphantom/phantom-mcp-server",
   "title": "PHANTOM ID — agent payments (USDC on Base)",
   "description": "PHANTOM ID MCP payment server: agent-to-agent USDC payments on Base.",
   "repository": {
-    "url": "https://github.com/Arbromagency-Sato/idphantom-mcp-server",
+    "url": "https://github.com/idphantom/idphantom-mcp-server",
     "source": "github"
   },
   "websiteUrl": "https://pay.idphantom.com",

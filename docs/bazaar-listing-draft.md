@@ -44,7 +44,7 @@ docs:
   - https://pay.idphantom.com/llms.txt
   - https://pay.idphantom.com/.well-known/agent-card.json
 related:
-  mcp_registry: io.github.Arbromagency-Sato/phantom-mcp-server   # (manifest en republicación, ver ../DISTRIBUTION-REGISTRY-PENDIENTE.md)
+  mcp_registry: io.github.idphantom/phantom-mcp-server   # (namespace org idphantom desde 2026-12-26, ver ../DISTRIBUTION-REGISTRY-PENDIENTE.md)
   npm: "@phantomid/mcp-server"
   mcp_remote: https://pay.idphantom.com/mcp
 contact: nexus.ops@idphantom.com

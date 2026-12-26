@@ -1,5 +1,19 @@
 # DISTRIBUTION — Republicación pendiente en MCP Registry oficial (0.4.0)
 
+> **ADDENDUM 2026-12-26 (migración a org `idphantom`):** el repo se transfirió
+> de la cuenta personal `Arbromagency-Sato` a la organización GitHub
+> `idphantom`. A partir de esta fecha el namespace canónico es
+> **`io.github.idphantom/phantom-mcp-server`** (el `server.json` y
+> `package.json` de este repo ya lo reflejan). Las versiones históricas bajo
+> `io.github.Arbromagency-Sato/phantom-mcp-server` quedan publicadas e
+> inmutables en el registry — no se pueden mover ni borrar; simplemente dejan
+> de recibir versiones nuevas. La próxima publicación (0.5.5) se hace con el
+> workflow OIDC `.github/workflows/mcp-registry-publish.yml` (login GitHub
+> contra la org, sin token guardado) o, en manual, con
+> `mcp-publisher login github` usando una cuenta con acceso a la org
+> `idphantom`. Todo lo escrito debajo de este addendum es histórico
+> (2026-11-22) y se conserva como evidencia del proceso original.
+
 - **Fecha:** 2026-11-22 (America/Guatemala) · **Agente:** DISTRIBUCIÓN (Kimi)
 - **Repo:** `Arbromagency-Sato/idphantom-mcp-server` · **Rama:** `main`
 - **Estado:** manifiesto bump a 0.4.0 commiteado y pusheado ✅ · **republish al registry: PENDIENTE (token expirado)** ⏸️
